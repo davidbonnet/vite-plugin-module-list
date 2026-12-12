@@ -17,7 +17,7 @@
 npm install vite-plugin-module-list
 ```
 
-The written module is formatted with `oxfmt` (0.19 or later) if it is installed, otherwise with `prettier` (3.x) if it is installed. If neither is installed, the module is written without formatting. The [`format` option](#custom-formatter) replaces this with your own formatter.
+The written module is formatted with `oxfmt` (0.19 or later) if it is installed, otherwise with `prettier` (3.x) if it is installed. If neither is installed, the module is written without formatting. The formatter only applies the `formatOptions` option, not the configuration files of the project: see [Project formatting configuration](#project-formatting-configuration) to apply them. The [`format` option](#custom-formatter) replaces this with your own formatter.
 
 ## Import
 
@@ -52,6 +52,30 @@ export default defineConfig({
   ],
 });
 ```
+
+### Project formatting configuration
+
+> [!WARNING]
+> The `oxfmt` and `prettier` tools do not read the configuration files of the project when called by the plugin. To format the written module like the rest of the project, import the configuration in `vite.config.js` and provide it as `formatOptions`:
+
+```js
+import { resolve } from "path";
+import { defineConfig } from "vite";
+import moduleList from "vite-plugin-module-list";
+import formatOptions from "./.oxfmtrc.json";
+
+export default defineConfig({
+  plugins: [
+    moduleList({
+      rootPath: resolve("src/pages"),
+      outputPath: resolve("src/pages.ts"),
+      formatOptions,
+    }),
+  ],
+});
+```
+
+Other configuration files can be imported the same way, such as `.prettierrc.json`, `oxfmt.config.ts` or `prettier.config.js`. Their `overrides` are not applied: use the [`format` option](#custom-formatter) for that.
 
 ### Custom formatter
 
