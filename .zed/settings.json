@@ -1,0 +1,9 @@
+// Formats with Oxfmt and applies Oxlint fixes on save.
+// Requires the Oxc extension: https://zed.dev/extensions/oxc
+{
+  "format_on_save": "on",
+  "formatter": [
+    { "code_action": "source.fixAll.oxc" },
+    { "language_server": { "name": "oxfmt" } }
+  ]
+}

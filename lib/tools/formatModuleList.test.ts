@@ -6,7 +6,9 @@ const MODULE_LIST = 'export default [{path:"a",module:()=>import("./a")}]';
 const OUTPUT_PATH = "/root/path/main.ts";
 
 test("formats with the format callback", async () => {
-  const format = vi.fn(async () => "formatted");
+  const format = vi.fn<
+    (moduleList: string, outputPath: string) => Promise<string>
+  >(async () => "formatted");
   expect(await formatModuleList(MODULE_LIST, OUTPUT_PATH, {}, format)).toBe(
     "formatted",
   );

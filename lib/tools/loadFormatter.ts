@@ -1,6 +1,5 @@
 import { FORMATTER_LOADER_LIST } from "../constants.js";
 import type { Formatter, FormatterLoader } from "../types";
-
 import { isModuleNotFoundError } from "./isModuleNotFoundError.js";
 
 /**

@@ -1,0 +1,12 @@
+@import "./main.css";
+
+@custom-variant hover {
+  @media (hover: hover) {
+    &:is(:hover, .\:hover) {
+      @slot;
+    }
+  }
+}
+@custom-variant focus (&:is(:focus, .\:focus));
+@custom-variant focus-within (&:is(:focus-within, .\:focus-within));
+@custom-variant active (&:is(:active, .\:active));

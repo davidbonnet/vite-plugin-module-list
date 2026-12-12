@@ -1,12 +1,12 @@
 {
   "compilerOptions": {
     "noEmit": false,
+    "rootDir": "./lib",
     "outDir": "./dist/cjs",
     "sourceMap": true,
     "declaration": true,
     "allowImportingTsExtensions": false,
     "module": "CommonJS",
-    "moduleResolution": "Node10",
     "verbatimModuleSyntax": false,
     "esModuleInterop": true,
     "noCheck": true

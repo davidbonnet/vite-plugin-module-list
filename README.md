@@ -33,6 +33,7 @@ The default exported function returns a regular Vite plugin object. It adds hook
 
 ```js
 import { resolve } from "path";
+
 import moduleList from "vite-plugin-module-list";
 
 export default defineConfig({
@@ -60,8 +61,10 @@ export default defineConfig({
 
 ```js
 import { resolve } from "path";
+
 import { defineConfig } from "vite";
 import moduleList from "vite-plugin-module-list";
+
 import formatOptions from "./.oxfmtrc.json";
 
 export default defineConfig({

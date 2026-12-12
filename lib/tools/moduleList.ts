@@ -3,7 +3,6 @@ import { resolve } from "path";
 import type { PluginOption } from "vite";
 
 import type { ModuleListOptions } from "../types";
-
 import { normalizeMode } from "./normalizeMode.js";
 import { writeModuleList } from "./writeModuleList.js";
 

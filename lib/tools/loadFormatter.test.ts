@@ -2,7 +2,6 @@ import { expect, test } from "vitest";
 
 import { FORMATTER_LOADER_LIST } from "../constants.js";
 import type { Formatter, FormatterLoader } from "../types";
-
 import { loadFormatter } from "./loadFormatter.js";
 
 /**
@@ -145,6 +144,6 @@ test.each(FORMATTER_LOADER_LIST.map(({ load, name }) => [name, load]))(
     const formatter = await load();
     await expect(
       formatter("export default [", "/root/path/main.ts", {}),
-    ).rejects.toThrow();
+    ).rejects.toThrow(/expected/i);
   },
 );

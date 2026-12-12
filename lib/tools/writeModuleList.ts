@@ -1,7 +1,6 @@
 import { writeFile } from "fs/promises";
 
 import type { Mode, ModuleListOptions } from "../types";
-
 import { formatModuleList } from "./formatModuleList.js";
 import { generateModuleList } from "./generateModuleList.js";
 import { readModule } from "./readModule.js";

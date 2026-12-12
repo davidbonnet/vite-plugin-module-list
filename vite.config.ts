@@ -1,11 +1,13 @@
 import { resolve } from "node:path";
 
 import preact from "@preact/preset-vite";
+import tailwindcss from "@tailwindcss/vite";
+import { defaultClientConditions } from "vite";
 import { defineConfig } from "vitest/config";
 
 import moduleList from "./lib/main.ts";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: "/",
   build: {
     emptyOutDir: true,
@@ -69,10 +71,14 @@ export default defineConfig({
       rootPath: resolve("src/pages"),
     }),
     preact(),
+    tailwindcss(),
   ],
   publicDir: "src/public",
+  resolve: {
+    conditions: [...defaultClientConditions, mode],
+  },
   root: ".",
   test: {
     exclude: ["node_modules/**", "src/**", "dist/**"],
   },
-});
+}));

@@ -1,5 +1,4 @@
 import type { ModuleListOptions } from "../types";
-
 import { loadFormatter } from "./loadFormatter.js";
 
 /**
