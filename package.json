@@ -59,7 +59,7 @@
   "devDependencies": {
     "@eslint/js": "^9.22.0",
     "@nevoland/get-global": "^2.1.0",
-    "@preact/preset-vite": "^2.10.1",
+    "@preact/preset-vite": "^2.10.6",
     "@types/eslint": "^9.6.1",
     "@types/node": "^22.18.11",
     "@types/normalize-path": "^3.0.2",
@@ -86,13 +86,16 @@
     "typedoc-plugin-markdown": "^4.5.0",
     "typescript": "^5.8.2",
     "unchangeable": "^1.7.3",
+    "vite": "^8.4.2",
     "vite-plugin-module-list": "^2.2.2",
-    "vitest": "^3.0.8"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "mri": "^1.2.0",
-    "normalize-path": "^3.0.0",
-    "prettier": "^3.0.3",
-    "vite": "^6.4.1"
+    "normalize-path": "^3.0.0"
+  },
+  "peerDependencies": {
+    "prettier": "^3.0.0",
+    "vite": ">=2.0.0 <9.0.0"
   }
 }

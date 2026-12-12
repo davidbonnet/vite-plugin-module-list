@@ -8,7 +8,8 @@
     "module": "CommonJS",
     "moduleResolution": "Node10",
     "verbatimModuleSyntax": false,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "noCheck": true
   },
   "include": ["lib"],
   "exclude": ["**/*.test.ts", "**/*.test.tsx"],
