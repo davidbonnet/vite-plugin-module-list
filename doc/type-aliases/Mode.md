@@ -8,6 +8,6 @@
 
 > **Mode** = [`ModeJs`](ModeJs.md) \| [`ModeTs`](ModeTs.md) \| [`ModeCss`](ModeCss.md)
 
-Defined in: [types/Mode.ts:8](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/Mode.ts#L8)
+Defined in: [types/Mode.ts:8](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/Mode.ts#L8)
 
 Generation mode.

@@ -8,7 +8,7 @@
 
 > **FormatOptions** = `object`
 
-Defined in: [types/FormatOptions.ts:9](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L9)
+Defined in: [types/FormatOptions.ts:9](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L9)
 
 Options of the formatter used to format the written module: oxfmt if it is installed, otherwise Prettier.
 
@@ -31,7 +31,7 @@ Any other option supported by the formatter in use.
 
 > `optional` **arrowParens**: `"always"` \| `"avoid"`
 
-Defined in: [types/FormatOptions.ts:13](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L13)
+Defined in: [types/FormatOptions.ts:13](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L13)
 
 Include parentheses around a sole arrow function parameter.
 
@@ -41,7 +41,7 @@ Include parentheses around a sole arrow function parameter.
 
 > `optional` **bracketSameLine**: `boolean`
 
-Defined in: [types/FormatOptions.ts:17](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L17)
+Defined in: [types/FormatOptions.ts:17](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L17)
 
 Put the `>` of a multi-line element at the end of the last line instead of on the next line.
 
@@ -51,7 +51,7 @@ Put the `>` of a multi-line element at the end of the last line instead of on th
 
 > `optional` **bracketSpacing**: `boolean`
 
-Defined in: [types/FormatOptions.ts:21](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L21)
+Defined in: [types/FormatOptions.ts:21](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L21)
 
 Print spaces between brackets in object literals.
 
@@ -61,7 +61,7 @@ Print spaces between brackets in object literals.
 
 > `optional` **jsxSingleQuote**: `boolean`
 
-Defined in: [types/FormatOptions.ts:25](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L25)
+Defined in: [types/FormatOptions.ts:25](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L25)
 
 Use single quotes instead of double quotes in JSX.
 
@@ -71,7 +71,7 @@ Use single quotes instead of double quotes in JSX.
 
 > `optional` **printWidth**: `number`
 
-Defined in: [types/FormatOptions.ts:29](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L29)
+Defined in: [types/FormatOptions.ts:29](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L29)
 
 Line length at which the formatter wraps lines.
 
@@ -81,7 +81,7 @@ Line length at which the formatter wraps lines.
 
 > `optional` **quoteProps**: `"as-needed"` \| `"consistent"` \| `"preserve"`
 
-Defined in: [types/FormatOptions.ts:33](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L33)
+Defined in: [types/FormatOptions.ts:33](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L33)
 
 When to quote object property names.
 
@@ -91,7 +91,7 @@ When to quote object property names.
 
 > `optional` **semi**: `boolean`
 
-Defined in: [types/FormatOptions.ts:37](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L37)
+Defined in: [types/FormatOptions.ts:37](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L37)
 
 Print semicolons at the ends of statements.
 
@@ -101,7 +101,7 @@ Print semicolons at the ends of statements.
 
 > `optional` **singleQuote**: `boolean`
 
-Defined in: [types/FormatOptions.ts:41](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L41)
+Defined in: [types/FormatOptions.ts:41](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L41)
 
 Use single quotes instead of double quotes.
 
@@ -111,7 +111,7 @@ Use single quotes instead of double quotes.
 
 > `optional` **tabWidth**: `number`
 
-Defined in: [types/FormatOptions.ts:45](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L45)
+Defined in: [types/FormatOptions.ts:45](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L45)
 
 Number of spaces per indentation level.
 
@@ -121,7 +121,7 @@ Number of spaces per indentation level.
 
 > `optional` **trailingComma**: `"all"` \| `"es5"` \| `"none"`
 
-Defined in: [types/FormatOptions.ts:49](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L49)
+Defined in: [types/FormatOptions.ts:49](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L49)
 
 Print trailing commas wherever possible in multi-line comma-separated syntactic structures.
 
@@ -131,6 +131,6 @@ Print trailing commas wherever possible in multi-line comma-separated syntactic 
 
 > `optional` **useTabs**: `boolean`
 
-Defined in: [types/FormatOptions.ts:53](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/FormatOptions.ts#L53)
+Defined in: [types/FormatOptions.ts:53](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatOptions.ts#L53)
 
 Indent lines with tabs instead of spaces.

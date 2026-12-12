@@ -8,7 +8,7 @@
 
 > **ModuleListOptions** = `object`
 
-Defined in: [types/ModuleListOptions.ts:7](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L7)
+Defined in: [types/ModuleListOptions.ts:7](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L7)
 
 Plugin options.
 
@@ -18,7 +18,7 @@ Plugin options.
 
 > `optional` **exclude**: `RegExp`
 
-Defined in: [types/ModuleListOptions.ts:37](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L37)
+Defined in: [types/ModuleListOptions.ts:37](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L37)
 
 Regular expression that matches file names to exclude. Files that match the `include` regular expression but match the `exclude` regular expression will be excluded.
 
@@ -32,7 +32,7 @@ Regular expression that matches file names to exclude. Files that match the `inc
 
 > `optional` **format**: (`moduleList`, `outputPath`) => `Promise`\<`string`\>
 
-Defined in: [types/ModuleListOptions.ts:58](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L58)
+Defined in: [types/ModuleListOptions.ts:58](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L58)
 
 Custom formatter of the written module, used instead of oxfmt or Prettier. When set, `formatOptions` is ignored.
 
@@ -62,7 +62,7 @@ The formatted module list.
 
 > `optional` **formatOptions**: [`FormatOptions`](FormatOptions.md) \| `false`
 
-Defined in: [types/ModuleListOptions.ts:50](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L50)
+Defined in: [types/ModuleListOptions.ts:50](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L50)
 
 Options of the formatter used to format the written module: oxfmt if it is installed, otherwise Prettier.
 If neither is installed, or if explicitly set to `false`, the code is not formatted.
@@ -77,7 +77,7 @@ If neither is installed, or if explicitly set to `false`, the code is not format
 
 > `optional` **include**: `RegExp`
 
-Defined in: [types/ModuleListOptions.ts:31](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L31)
+Defined in: [types/ModuleListOptions.ts:31](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L31)
 
 Regular expression that matches file names to include. Files that do not match will be excluded.
 
@@ -91,7 +91,7 @@ Regular expression that matches file names to include. Files that do not match w
 
 > `optional` **includeExtensions**: `string`[]
 
-Defined in: [types/ModuleListOptions.ts:25](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L25)
+Defined in: [types/ModuleListOptions.ts:25](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L25)
 
 Module file name extensions to include. Files with other extensions are ignored.
 
@@ -105,7 +105,7 @@ Module file name extensions to include. Files with other extensions are ignored.
 
 > `optional` **mode**: [`Mode`](Mode.md) \| [`Mode`](Mode.md)\[`"language"`\]
 
-Defined in: [types/ModuleListOptions.ts:13](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L13)
+Defined in: [types/ModuleListOptions.ts:13](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L13)
 
 Specifies how the modules are listed and exported.
 
@@ -121,7 +121,7 @@ Specifies how the modules are listed and exported.
 
 > `optional` **outputPath**: `string`
 
-Defined in: [types/ModuleListOptions.ts:43](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L43)
+Defined in: [types/ModuleListOptions.ts:43](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L43)
 
 Path to the module into wich the module list is written.
 
@@ -135,7 +135,7 @@ Path to the module into wich the module list is written.
 
 > `optional` **recursive**: `boolean`
 
-Defined in: [types/ModuleListOptions.ts:70](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L70)
+Defined in: [types/ModuleListOptions.ts:70](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L70)
 
 Whether to read the directory recursively or not.
 
@@ -149,7 +149,7 @@ Whether to read the directory recursively or not.
 
 > `optional` **rootPath**: `string`
 
-Defined in: [types/ModuleListOptions.ts:19](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L19)
+Defined in: [types/ModuleListOptions.ts:19](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L19)
 
 Path to the folder containing the modules to list.
 
@@ -163,7 +163,7 @@ Path to the folder containing the modules to list.
 
 > `optional` **watch**: `boolean`
 
-Defined in: [types/ModuleListOptions.ts:64](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/types/ModuleListOptions.ts#L64)
+Defined in: [types/ModuleListOptions.ts:64](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModuleListOptions.ts#L64)
 
 Whether it should watch for changes or not.
 
