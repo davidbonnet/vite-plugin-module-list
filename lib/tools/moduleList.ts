@@ -21,6 +21,7 @@ export function moduleList({
   exclude = /\.(?:tests?|spec)\.[^.]+$/,
   outputPath = `${rootPath}/main.ts`,
   formatOptions,
+  format,
   watch = true,
   recursive = false,
 }: ModuleListOptions): PluginOption {
@@ -37,6 +38,7 @@ export function moduleList({
         formatOptions,
         normalizedMode,
         recursive,
+        format,
       );
     },
     async configureServer(server) {
@@ -49,6 +51,7 @@ export function moduleList({
         formatOptions,
         normalizedMode,
         recursive,
+        format,
       );
       if (!watch) {
         return;
@@ -73,6 +76,7 @@ export function moduleList({
           formatOptions,
           normalizedMode,
           recursive,
+          format,
         );
       });
     },

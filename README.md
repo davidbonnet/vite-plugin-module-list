@@ -8,7 +8,7 @@
 - Outputs different exports styles (dynamic, static, types, with or without file extension).
 - Handles JavaScript/TypeScript and CSS modules.
 - Automatically updates when files are added, removed, or renamed to the specified folder.
-- Optionally formats the written module using Prettier.
+- Optionally formats the written module using [oxfmt](https://oxc.rs/docs/guide/usage/formatter) or [Prettier](https://prettier.io), whichever is installed.
 - Works with [Vite](http://vitejs.dev) 2.x to 8.x.
 
 ## Installation
@@ -16,6 +16,8 @@
 ```bash
 npm install vite-plugin-module-list
 ```
+
+The written module is formatted with `oxfmt` (0.19 or later) if it is installed, otherwise with `prettier` (3.x) if it is installed. If neither is installed, the module is written without formatting. The [`format` option](#custom-formatter) replaces this with your own formatter.
 
 ## Import
 
@@ -48,6 +50,24 @@ export default defineConfig({
       },
     }),
   ],
+});
+```
+
+### Custom formatter
+
+The `format` option takes an async function that receives the generated module list and the path of the written module, and resolves with the formatted code. When set, it is used instead of oxfmt or Prettier, and `formatOptions` is ignored. For example, to format with the Prettier configuration of the project:
+
+```js
+import { format, resolveConfig } from "prettier";
+
+moduleList({
+  rootPath: resolve("src/pages"),
+  outputPath: resolve("src/pages.ts"),
+  format: async (moduleList, outputPath) =>
+    format(moduleList, {
+      ...(await resolveConfig(outputPath)),
+      filepath: outputPath,
+    }),
 });
 ```
 

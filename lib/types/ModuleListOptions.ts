@@ -1,5 +1,4 @@
-import { type Options as FormatOptions } from "prettier";
-
+import type { FormatOptions } from "./FormatOptions";
 import type { Mode } from "./Mode";
 
 /**
@@ -43,11 +42,20 @@ export type ModuleListOptions = {
    */
   outputPath?: string;
   /**
-   * Prettier options. If explicitely set to false, the code is not formatted.
+   * Options of the formatter used to format the written module: oxfmt if it is installed, otherwise Prettier.
+   * If neither is installed, or if explicitly set to `false`, the code is not formatted.
    *
    * @see {@link FormatOptions} for the list of options.
    */
   formatOptions?: FormatOptions | false;
+  /**
+   * Custom formatter of the written module, used instead of oxfmt or Prettier. When set, `formatOptions` is ignored.
+   *
+   * @param moduleList Generated module list.
+   * @param outputPath Path of the written module.
+   * @returns The formatted module list.
+   */
+  format?: (moduleList: string, outputPath: string) => Promise<string>;
   /**
    * Whether it should watch for changes or not.
    *

@@ -8,7 +8,7 @@
 
 > **default**(`options`): `PluginOption`
 
-Defined in: [tools/moduleList.ts:16](https://github.com/davidbonnet/vite-plugin-module-list/blob/23ef4e72563d0c3b12f87221816734f16a638eff/lib/tools/moduleList.ts#L16)
+Defined in: [tools/moduleList.ts:16](https://github.com/davidbonnet/vite-plugin-module-list/blob/675a8ec6cef4a7c6beb9f0c89e14d21ab3b9cd40/lib/tools/moduleList.ts#L16)
 
 Vite plugin that writes a module that imports modules found in a folder.
 

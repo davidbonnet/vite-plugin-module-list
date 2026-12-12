@@ -1,9 +1,8 @@
 import { writeFile } from "fs/promises";
 
-import { format } from "prettier";
-
 import type { Mode, ModuleListOptions } from "../types";
 
+import { formatModuleList } from "./formatModuleList.js";
 import { generateModuleList } from "./generateModuleList.js";
 import { readModule } from "./readModule.js";
 import { readModuleList } from "./readModuleList.js";
@@ -17,6 +16,7 @@ export async function writeModuleList(
   formatOptions: ModuleListOptions["formatOptions"] = {},
   mode: Mode,
   recursive: boolean = false,
+  format?: ModuleListOptions["format"],
 ) {
   const moduleList = generateModuleList(
     await readModuleList(
@@ -31,13 +31,12 @@ export async function writeModuleList(
     outputPath,
     mode,
   );
-  const moduleListContent =
-    formatOptions === false
-      ? moduleList
-      : await format(moduleList, {
-          filepath: outputPath,
-          ...formatOptions,
-        });
+  const moduleListContent = await formatModuleList(
+    moduleList,
+    outputPath,
+    formatOptions,
+    format,
+  );
   const previousModuleListContent = await readModule(outputPath);
   if (moduleListContent === previousModuleListContent) {
     return;
