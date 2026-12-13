@@ -5,7 +5,7 @@ import { Suspense, lazy } from "preact/compat";
 import MODULE_LIST from "./pages.js";
 
 const PAGE_LIST = MODULE_LIST.map(({ path, module }) => {
-  const name = path.slice(0, -4);
+  const name = path.slice(6);
   return {
     path: `/${name.toLowerCase()}`,
     name,

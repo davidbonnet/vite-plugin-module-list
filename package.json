@@ -28,7 +28,7 @@
   },
   "scripts": {
     "with": "node --env-file=${npm_config_env:-.env.local} $(which npm)",
-    "dev": "node src/server/watch.js",
+    "dev": "vite",
     "start": "node --env-file-if-exists=.env --env-file-if-exists=${ENV_PATH:-.env} src/server/main.ts",
     "dev:test": "vitest --update --root=./",
     "test": "npm run lint && npm run format && vitest run --root=./",
