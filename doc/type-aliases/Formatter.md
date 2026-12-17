@@ -4,11 +4,11 @@
 
 [vite-plugin-module-list](../README.md) / Formatter
 
-# Type Alias: Formatter()
+# Type Alias: Formatter
 
 > **Formatter** = (`code`, `filePath`, `options`) => `Promise`\<`string`\>
 
-Defined in: [types/Formatter.ts:6](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/Formatter.ts#L6)
+Defined in: [types/Formatter.ts:6](https://github.com/nevoland/vite-plugin-module-list/blob/a905732ee2e1686c5213cead97461c80c6cdcaec/lib/types/Formatter.ts#L6)
 
 Formats the `code` of the file at `filePath` with the provided `options`.
 

@@ -8,17 +8,17 @@
 
 > **FormatterLoader** = `object`
 
-Defined in: [types/FormatterLoader.ts:6](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatterLoader.ts#L6)
+Defined in: [types/FormatterLoader.ts:6](https://github.com/nevoland/vite-plugin-module-list/blob/a905732ee2e1686c5213cead97461c80c6cdcaec/lib/types/FormatterLoader.ts#L6)
 
 Loads a formatter provided by the package `name`.
 
 ## Properties
 
-### load()
+### load
 
 > **load**: () => `Promise`\<[`Formatter`](Formatter.md)\>
 
-Defined in: [types/FormatterLoader.ts:10](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatterLoader.ts#L10)
+Defined in: [types/FormatterLoader.ts:10](https://github.com/nevoland/vite-plugin-module-list/blob/a905732ee2e1686c5213cead97461c80c6cdcaec/lib/types/FormatterLoader.ts#L10)
 
 Loads the formatter. Rejects with a module-not-found error if the package is not installed.
 
@@ -32,6 +32,6 @@ Loads the formatter. Rejects with a module-not-found error if the package is not
 
 > **name**: `string`
 
-Defined in: [types/FormatterLoader.ts:14](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/FormatterLoader.ts#L14)
+Defined in: [types/FormatterLoader.ts:14](https://github.com/nevoland/vite-plugin-module-list/blob/a905732ee2e1686c5213cead97461c80c6cdcaec/lib/types/FormatterLoader.ts#L14)
 
 Name of the package that provides the formatter.

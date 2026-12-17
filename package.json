@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/davidbonnet/vite-plugin-module-list.git"
+    "url": "git+https://github.com/nevoland/vite-plugin-module-list.git"
   },
   "type": "module",
   "main": "./dist/main.js",

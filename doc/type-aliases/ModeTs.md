@@ -8,7 +8,7 @@
 
 > **ModeTs** = `object`
 
-Defined in: [types/ModeTs.ts:4](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModeTs.ts#L4)
+Defined in: [types/ModeTs.ts:4](https://github.com/nevoland/vite-plugin-module-list/blob/a905732ee2e1686c5213cead97461c80c6cdcaec/lib/types/ModeTs.ts#L4)
 
 TypeScript mode.
 
@@ -16,9 +16,9 @@ TypeScript mode.
 
 ### dynamic?
 
-> `optional` **dynamic**: `true`
+> `optional` **dynamic?**: `true`
 
-Defined in: [types/ModeTs.ts:12](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModeTs.ts#L12)
+Defined in: [types/ModeTs.ts:12](https://github.com/nevoland/vite-plugin-module-list/blob/a905732ee2e1686c5213cead97461c80c6cdcaec/lib/types/ModeTs.ts#L12)
 
 Generate a module that dynamically imports the module.
 
@@ -26,9 +26,9 @@ Generate a module that dynamically imports the module.
 
 ### extension?
 
-> `optional` **extension**: `true` \| `"js"`
+> `optional` **extension?**: `true` \| `"js"`
 
-Defined in: [types/ModeTs.ts:17](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModeTs.ts#L17)
+Defined in: [types/ModeTs.ts:17](https://github.com/nevoland/vite-plugin-module-list/blob/a905732ee2e1686c5213cead97461c80c6cdcaec/lib/types/ModeTs.ts#L17)
 
 Include the module file name extension when importing the module.
 Can be set to "js" to use this file extension instead of "ts".
@@ -39,7 +39,7 @@ Can be set to "js" to use this file extension instead of "ts".
 
 > **language**: `"ts"`
 
-Defined in: [types/ModeTs.ts:8](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModeTs.ts#L8)
+Defined in: [types/ModeTs.ts:8](https://github.com/nevoland/vite-plugin-module-list/blob/a905732ee2e1686c5213cead97461c80c6cdcaec/lib/types/ModeTs.ts#L8)
 
 Generate a TypeScript module.
 
@@ -47,8 +47,8 @@ Generate a TypeScript module.
 
 ### type?
 
-> `optional` **type**: `true`
+> `optional` **type?**: `true`
 
-Defined in: [types/ModeTs.ts:21](https://github.com/davidbonnet/vite-plugin-module-list/blob/11bfcc007bf25b7fd7d03c12912aa53a3dda2023/lib/types/ModeTs.ts#L21)
+Defined in: [types/ModeTs.ts:21](https://github.com/nevoland/vite-plugin-module-list/blob/a905732ee2e1686c5213cead97461c80c6cdcaec/lib/types/ModeTs.ts#L21)
 
 Use the `type` keyword when importing the module.
