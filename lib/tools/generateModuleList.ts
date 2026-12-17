@@ -31,6 +31,7 @@ export function generateModuleList(
               relativeFilePath,
             )}, module: () => import(${formatRelativePath(
               relativeFilePath,
+              mode.url,
             )}) }`;
           })
           .join(",\n")}\n]`;
@@ -49,6 +50,7 @@ export function generateModuleList(
             mode.language === "ts" && mode.type ? " type" : ""
           } { ${identifierFromFilePath(filePath)} } from ${formatRelativePath(
             relativeFilePath,
+            mode.url,
           )}`;
         })
         .join("\n");
