@@ -1,9 +1,9 @@
+/// <reference types="vitest/config" />
 import { resolve } from "node:path";
 
 import preact from "@preact/preset-vite";
 import tailwindcss from "@tailwindcss/vite";
-import { defaultClientConditions } from "vite";
-import { defineConfig } from "vitest/config";
+import { defaultClientConditions, defineConfig } from "vite";
 
 import moduleList from "./lib/main.ts";
 
@@ -73,12 +73,24 @@ export default defineConfig(({ mode }) => ({
     preact(),
     tailwindcss(),
   ],
-  publicDir: "src/public",
+  publicDir: resolve("src/public"),
   resolve: {
     conditions: [...defaultClientConditions, mode],
   },
   root: ".",
   test: {
+    coverage: {
+      include: ["lib/**/*.{js,ts,tsx}"],
+      reporter: ["text"],
+      thresholds: {
+        // Raised by `npm test` whenever coverage improves, toward a goal of 80%
+        autoUpdate: true,
+        branches: 36.78,
+        functions: 56.66,
+        lines: 42.34,
+        statements: 42.34,
+      },
+    },
     exclude: ["node_modules/**", "src/**", "dist/**"],
   },
 }));

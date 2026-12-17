@@ -4,6 +4,7 @@
     "useDefineForClassFields": true,
     "module": "preserve",
     "lib": ["es2020", "DOM", "DOM.Iterable"],
+    "types": ["node"],
     "skipLibCheck": true,
     "noErrorTruncation": true,
 

@@ -1,0 +1,127 @@
+name: Update Node
+
+on:
+  schedule:
+    # Off the hour, when GitHub delays or drops scheduled runs
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: node-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Node version
+    if: vars.BOT_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create bot token
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          # Pushing over a branch based on an older default branch needs it when workflows changed in between
+          permission-workflows: write
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          token: ${{ steps.bot.outputs.token }}
+      - name: Check for a newer release
+        id: check
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          BOT_SLUG: ${{ steps.bot.outputs.app-slug }}
+        run: |
+          # Newest first, starting with alpha and current releases, whose `lts` is false
+          latest=$(curl -fsS --retry 3 https://nodejs.org/dist/index.json | jq -er 'first(.[] | select(.lts)) | .version[1:]')
+          current=$(cat .nvmrc)
+          if [ "$current" = "$latest" ]; then
+            echo "::notice::.nvmrc already holds $latest, the latest long-term support release"
+            exit 0
+          fi
+          if [ "$(printf '%s\n' "$current" "$latest" | sort -V | tail -n 1)" = "$current" ]; then
+            echo "::notice::.nvmrc holds $current, newer than the latest long-term support release $latest"
+            exit 0
+          fi
+          email="$(gh api "/users/${BOT_SLUG}[bot]" --jq .id)+${BOT_SLUG}[bot]@users.noreply.github.com"
+          title="chore: update Node to $latest"
+          # Newest pull request from node-update, whatever its state, forks excluded
+          pull_request=$(gh pr list --head node-update --state all --json number,state,mergeable,title,commits,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | first // empty')
+          if [ -n "$pull_request" ]; then
+            IFS=$'\t' read -r number state mergeable previous_title <<<"$(jq -r '[.number, .state, .mergeable, .title] | @tsv' <<<"$pull_request")"
+            if [ "$state" = OPEN ] && jq -e --arg email "$email" 'any(.commits[].authors[]; .email != $email)' <<<"$pull_request" >/dev/null; then
+              echo "::notice::Pull request #$number holds commits by someone else, who now handles it"
+              exit 0
+            fi
+            if [ "$previous_title" = "$title" ]; then
+              case "$state/$mergeable" in
+                OPEN/CONFLICTING) ;; # Rebuilt from the default branch, as Dependabot does
+                OPEN/*) echo "::notice::Pull request #$number already proposes $latest" && exit 0 ;;
+                CLOSED/*) echo "::notice::Pull request #$number for $latest was closed: waiting for the next release" && exit 0 ;;
+                *) echo "::notice::Pull request #$number brought $latest, and .nvmrc changed since: leaving it" && exit 0 ;;
+              esac
+            fi
+            if [ "$state" = OPEN ]; then
+              echo "pull-request=$number" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          echo "$latest" > .nvmrc
+          major=${latest%%.*}
+          types=$(jq -r '.devDependencies["@types/node"] // "" | [match("[0-9]+").string][0] // ""' package.json)
+          if [ -n "$types" ] && [ "$types" != "$major" ]; then
+            echo "types=$major" >> "$GITHUB_OUTPUT"
+          fi
+          {
+            echo "version=$latest"
+            echo "email=$email"
+          } >> "$GITHUB_OUTPUT"
+      - name: Set up Node
+        if: steps.check.outputs.types
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Update Node types
+        if: steps.check.outputs.types
+        run: npm install --package-lock-only --save-dev "@types/node@^$TYPES"
+        env:
+          TYPES: ${{ steps.check.outputs.types }}
+      - name: Propose the update
+        if: steps.check.outputs.version
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          BOT_SLUG: ${{ steps.bot.outputs.app-slug }}
+          EMAIL: ${{ steps.check.outputs.email }}
+          VERSION: ${{ steps.check.outputs.version }}
+          TYPES: ${{ steps.check.outputs.types }}
+          PULL_REQUEST: ${{ steps.check.outputs.pull-request }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          # Squash merges of single-commit pull requests take the commit title, so both match
+          title="chore: update Node to $VERSION"
+          body="Updates \`.nvmrc\` to the latest Node long-term support release, [$VERSION](https://nodejs.org/en/blog/release/v$VERSION)."
+          if [ -n "$TYPES" ]; then
+            body+=" Also moves \`@types/node\` to version $TYPES."
+          fi
+          body+=$'\n\nClose it to skip this version, or push to it to take it over.'
+          git config user.name "${BOT_SLUG}[bot]"
+          git config user.email "$EMAIL"
+          git commit --all --message "$title"
+          git push --force origin HEAD:refs/heads/node-update
+          if [ -n "$PULL_REQUEST" ]; then
+            gh pr edit "$PULL_REQUEST" --title "$title" --body "$body"
+            echo "::notice::Updated pull request #$PULL_REQUEST to $VERSION"
+            exit 0
+          fi
+          address=$(gh pr create --base "$BASE" --head node-update --title "$title" --body "$body")
+          echo "::notice::Opened $address"
+          # Auto-merge is only on together with the ruleset that requires the checks
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .allow_auto_merge)" = true ]; then
+            gh pr merge --auto --squash "$address"
+          fi

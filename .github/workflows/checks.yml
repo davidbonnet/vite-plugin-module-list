@@ -1,0 +1,39 @@
+name: Checks
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  # In the merge queue, the ref of each queued pull request
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Also in .github/rulesets/main.json and maintenance.json: run npm run setup:github after a change
+    name: Lint and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Detect changes
+        id: changes
+        uses: ./.github/actions/changes
+      - name: Set up Node
+        if: steps.changes.outputs.relevant
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        if: steps.changes.outputs.relevant
+        run: npm ci
+      - name: Run tests
+        if: steps.changes.outputs.relevant
+        run: npm test

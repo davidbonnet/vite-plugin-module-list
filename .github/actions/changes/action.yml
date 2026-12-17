@@ -1,0 +1,28 @@
+name: Detect changes
+description: Tells whether the pull request, or the queued pull request in the merge queue, changes a file that the checks or the demo build read. Unlike a `paths` filter, which leaves required checks pending, the job still reports.
+
+outputs:
+  relevant:
+    description: "`true` when the pull request changes such a file, empty otherwise"
+    value: ${{ steps.detect.outputs.relevant }}
+
+runs:
+  using: composite
+  steps:
+    - name: Detect changes
+      id: detect
+      shell: bash
+      run: |
+        # Changes against the base, the first parent of the checked-out merge commit, or in the merge queue of the commit
+        # of the queued pull request, whose first parent is the branch or the pull request queued before it (needs `fetch-depth: 2`);
+        # `--no-renames` keeps the old path of a moved file
+        files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+        workflow=${GITHUB_WORKFLOW_REF#"$GITHUB_REPOSITORY/"}
+        workflow=${workflow%%@*}
+        # Markdown, documentation, editor settings, other workflows and the documentation settings never affect them
+        if grep --quiet --invert-match --extended-regexp '^$|\.md$|^doc/|^\.vscode/|^\.zed/|^\.github/workflows/|^typedoc\.config\.cjs$' <<<"$files" ||
+          grep --quiet --fixed-strings --line-regexp "$workflow" <<<"$files"; then
+          echo "relevant=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "::notice::Only documentation, editor settings or other workflows changed: nothing to check"
+        fi

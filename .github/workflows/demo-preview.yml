@@ -1,0 +1,59 @@
+name: Preview demo
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  # In the merge queue, the ref of each queued pull request
+  group: preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Also in .github/rulesets/main.json and maintenance.json: run npm run setup:github after a change
+    name: Artifact
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Detect changes
+        id: changes
+        uses: ./.github/actions/changes
+      - name: Set up Node
+        if: steps.changes.outputs.relevant
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        if: steps.changes.outputs.relevant
+        run: npm ci
+      - name: Build demo
+        if: steps.changes.outputs.relevant
+        run: npm run build:app -- --base=./
+      # The merge queue only checks that the demo builds
+      - name: Upload demo
+        if: steps.changes.outputs.relevant && github.event_name == 'pull_request'
+        id: upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: demo-pr-${{ github.event.pull_request.number }}
+          path: public
+      - name: Write download instructions
+        if: steps.changes.outputs.relevant && github.event_name == 'pull_request'
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ### Demo preview
+
+          [Download the built demo](${{ steps.upload.outputs.artifact-url }}) (requires being logged in to GitHub), or download and serve it with:
+
+          ```bash
+          gh run download ${{ github.run_id }} --repo ${{ github.repository }} --name demo-pr-${{ github.event.pull_request.number }} --dir demo-pr-${{ github.event.pull_request.number }} && npx serve demo-pr-${{ github.event.pull_request.number }}
+          ```
+          EOF

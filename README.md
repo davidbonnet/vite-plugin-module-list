@@ -192,3 +192,7 @@ The `types.ts` module would contain:
 export type { A } from "./types/A";
 export type { B } from "./types/B";
 ```
+
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) describes how to set up, test and release this project, and the conventions its code follows.

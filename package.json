@@ -1,13 +1,13 @@
 {
   "name": "vite-plugin-module-list",
-  "private": false,
-  "version": "3.0.0",
+  "private": true,
+  "version": "0.0.0",
   "description": "Vite plugin that writes a module that dynamically imports modules found in a folder.",
   "author": "David Bonnet <david@bonnet.cc>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/davidbonnet/vite-plugin-module-list.git"
+    "url": "git+https://github.com/davidbonnet/vite-plugin-module-list.git"
   },
   "type": "module",
   "main": "./dist/main.js",
@@ -31,28 +31,34 @@
     "dev": "vite",
     "start": "node --env-file-if-exists=.env --env-file-if-exists=${ENV_PATH:-.env} src/server/main.ts",
     "dev:test": "vitest --update --root=./",
-    "test": "npm run lint && npm run format && vitest run --root=./",
-    "build:lib": "rm -rf dist; tsc --project tsconfig.package.json; chmod +x dist/cli.js; tsc --project tsconfig.package.cjs.json; find dist/cjs -name \"*.js\" -exec sh -c 'sed -i \"\" -E \"s/require\\(\\\"([^\\\"]+)\\.js\\\"\\);/require(\\\"\\1.cjs\\\");/\" $0; mv \"$0\" \"${0%.js}.cjs\"' {} \\;",
+    "test": "npm run lint && npm run format && npm run test:unit:coverage",
+    "test:unit": "vitest run --root=./",
+    "test:unit:coverage": "vitest run --root=./ --coverage",
+    "build:lib": "rm -rf dist; tsc --noCheck --project tsconfig.package.json; chmod +x dist/cli.js; tsc --project tsconfig.package.cjs.json; find dist/cjs -name \"*.js\" -exec sh -c 'sed -E \"s/require\\(\\\"([^\\\"]+)\\.js\\\"\\);/require(\\\"\\1.cjs\\\");/\" \"$0\" > \"${0%.js}.cjs\" && rm \"$0\"' {} \\;",
     "build:doc": "npm exec --yes --package=typescript@5.9.2 --package=typedoc@0.28.20 --package=typedoc-plugin-markdown@4.12.0 -- typedoc",
     "build:doc:save": "npm run build:doc && git add -A && git commit -a -m 'Update doc'",
     "build:app": "vite build",
     "prepare": "npm run build:lib",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
-    "lint": "oxlint && tsc --noEmit --project tsconfig.json",
+    "lint": "oxlint && tsc --noEmit --project tsconfig.json && tsc --noEmit --project tsconfig.package.json",
     "lint:fix": "oxlint --fix && oxfmt",
-    "release:init": "npm publish --access=public",
-    "release:patch": "npm version patch && git push origin --follow-tags && npm publish",
-    "release:minor": "npm version minor && git push origin --follow-tags && npm publish",
-    "release:major": "npm version major && git push origin --follow-tags && npm publish",
-    "release:alpha": "npm version prerelease --preid=alpha && git push origin --follow-tags && npm publish --tag=next",
-    "release:beta": "npm version prerelease --preid=beta && git push origin --follow-tags && npm publish --tag=next"
+    "setup:github": "setup-github"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "dist",
+    "lib",
+    "!lib/old",
+    "!lib/**/*.test.*",
+    "!lib/**/__snapshots__",
+    "!src",
+    "!src/old",
     "README.md",
-    "doc",
-    "lib"
+    "doc/",
+    "!doc/.nojekyll"
   ],
   "keywords": [
     "vite",
@@ -67,6 +73,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/normalize-path": "^3.0.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "clsx": "^2.1.1",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
@@ -74,6 +81,7 @@
     "preact": "^11.3.0",
     "prettier": "^3.5.3",
     "realue": "^5.0.0-beta.1",
+    "setup-github": "^1.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "unchangeable": "^2.2.0",

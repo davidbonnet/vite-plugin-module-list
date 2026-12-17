@@ -1,0 +1,27 @@
+name: Merge Dependabot updates
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  merge:
+    name: Auto-merge
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.base.repo.allow_auto_merge && vars.BOT_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create bot token
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
+      - name: Enable auto-merge
+        run: gh pr merge --auto --squash "$PULL_REQUEST_URL"
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          PULL_REQUEST_URL: ${{ github.event.pull_request.html_url }}

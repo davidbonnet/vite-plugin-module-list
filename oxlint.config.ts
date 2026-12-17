@@ -13,6 +13,39 @@ export default defineConfig({
       files: ["**/*.test.ts", "**/*.test.tsx"],
       plugins: ["vitest"],
       rules: {
+        // Unit tests never simulate a browser (see CONTRIBUTING.md): reject
+        // DOM simulation packages and test environment comments.
+        "no-restricted-imports": [
+          "error",
+          {
+            patterns: [
+              {
+                group: [
+                  "@happy-dom/**",
+                  "global-jsdom",
+                  "global-jsdom/**",
+                  "happy-dom",
+                  "happy-dom/**",
+                  "jsdom",
+                  "jsdom/**",
+                  "jsdom-global",
+                  "jsdom-global/**",
+                  "linkedom",
+                  "linkedom/**",
+                ],
+                message:
+                  "Unit tests run in Node and never simulate a browser: see CONTRIBUTING.md.",
+              },
+            ],
+          },
+        ],
+        "no-warning-comments": [
+          "error",
+          {
+            location: "anywhere",
+            terms: ["@jest-environment", "@vitest-environment"],
+          },
+        ],
         "vitest/no-commented-out-tests": "error",
         "vitest/no-identical-title": "error",
         "vitest/no-import-node-test": "error",

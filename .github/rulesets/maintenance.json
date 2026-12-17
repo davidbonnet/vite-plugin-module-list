@@ -1,0 +1,32 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/npm/setup-github@1/schemas/ruleset.json",
+  "name": "maintenance",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": ["refs/heads/[0-9]*.x", "refs/heads/[0-9]*.[0-9]*.x"],
+      "exclude": []
+    }
+  },
+  "bypass_actors": [
+    { "actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always" }
+  ],
+  "rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "do_not_enforce_on_create": true,
+        "required_status_checks": [
+          { "context": "Lint and unit tests", "integration_id": 15368 },
+          { "context": "Artifact", "integration_id": 15368 },
+          { "context": "Title and release notes", "integration_id": 15368 }
+        ],
+        "strict_required_status_checks_policy": true
+      }
+    },
+    { "type": "non_fast_forward" },
+    { "type": "creation" },
+    { "type": "deletion" }
+  ]
+}
