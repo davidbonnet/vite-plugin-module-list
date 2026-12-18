@@ -81,7 +81,7 @@
     "preact": "^11.3.0",
     "prettier": "^3.10.3",
     "realue": "^5.0.0-beta.1",
-    "setup-github": "^1.5.1",
+    "setup-github": "^1.6.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "unchangeable": "^2.2.0",

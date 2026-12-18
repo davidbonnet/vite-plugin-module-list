@@ -13,5 +13,10 @@
   },
   "vulnerability_alerts": true,
   "automated_security_fixes": true,
-  "pages": { "build_type": "workflow" }
+  "pages": {
+    "build_type": "workflow"
+  },
+  "variables": {
+    "PACKAGE_REGISTRY": "https://registry.npmjs.org"
+  }
 }
