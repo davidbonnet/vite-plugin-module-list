@@ -2,7 +2,6 @@ name: Publish release
 
 on:
   push:
-    # Also in .github/rulesets/maintenance.json and reviews.json: run npm run setup:github after a change
     branches: [main, "[0-9]*.x", "[0-9]*.[0-9]*.x"]
 
 permissions:
@@ -31,13 +30,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           registry-url: ${{ vars.PACKAGE_REGISTRY }}
-      # Builds the package through its prepare script, and runs no tests: the merge queue, or the up-to-date requirement
-      # of maintenance branches, already tested each commit as it lands
       - name: Install dependencies
         run: npm ci
       - name: Create bot token
         id: bot
-        # The tags ruleset of npm run setup:github lets only admins and the bot create or delete v* tags
         if: vars.BOT_CLIENT_ID != ''
         uses: actions/create-github-app-token@v3
         with:
@@ -45,7 +41,7 @@ jobs:
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: read
-      - name: Release package
+      - name: Build and release package
         uses: nevoland/action-release-from-pull-request@v1
         with:
           github-token: ${{ steps.bot.outputs.token || github.token }}
