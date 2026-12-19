@@ -140,5 +140,5 @@ The `reviews` ruleset requires a pull request, squash merged once one reviewer a
 
 To enable [releases](#automatic-release), once:
 
-- Set the `PACKAGE_REGISTRY` repository variable to `https://registry.npmjs.org`.
+- Add the `PACKAGE_REGISTRY` [repository variable](README.md#repository-variables) to `.github/repository-settings.json`, then run `npm run setup:github`.
 - Either [add this repository's `release-publish.yml` workflow as a trusted publisher](https://docs.npmjs.com/trusted-publishers) of the `vite-plugin-module-list` package on npm, or set the `NPM_TOKEN` repository secret to an npm automation token.
